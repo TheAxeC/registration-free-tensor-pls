@@ -12,7 +12,7 @@ plt.rcParams.update({"font.size": 10, "axes.edgecolor": "#888", "axes.linewidth"
 
 fig, ((axA, axB), (axC, axD)) = plt.subplots(2, 2, figsize=(13.5, 9.2))
 fig.patch.set_facecolor("white")
-fig.suptitle("Registration-Free Supervised Tensor-PLS — results", fontsize=18,
+fig.suptitle("Registration-Free Supervised Tensor-PLS: results", fontsize=18,
              fontweight="bold", color=INK, y=0.99)
 
 # ---------- (A) robustness to misalignment (synthetic) ----------
@@ -51,14 +51,14 @@ def bars3(ax, means, errs, ylim, ylab, title, fmt="{:+.3f}", baseline=None):
 
 # ---------- (B) structural target (R^2) ----------
 bars3(axB, [0.086, -0.337, -0.267], [0.023, 0.049, 0.038], (-0.45, 0.22), r"test $R^2$",
-      "(B)  Real: BraTS structural target (R²)")
-axB.text(1.0, -0.41, "geometric target — both baselines fail\n(DeepSets pooling discards geometry)",
+      "(B)  Real: BraTS structural target ($R^2$)")
+axB.text(1.0, -0.41, "geometric target: both baselines fail\n(DeepSets pooling discards geometry)",
          ha="center", fontsize=7.8, color=MUTE, style="italic")
 
 # ---------- (C) grade HGG/LGG (AUC) ----------
 bars3(axC, [0.935, 0.890, 0.834], [0.010, 0.012, 0.017], (0.5, 1.04), "AUC",
       "(C)  Real: BraTS2020 grade HGG/LGG (AUC)", fmt="{:.3f}", baseline=0.5)
-axC.text(1.0, 1.012, "clinical target — RAW-PLS > DeepSets > aligned", ha="center",
+axC.text(1.0, 1.012, "clinical target: RAW-PLS > DeepSets > aligned", ha="center",
          fontsize=7.8, color=MUTE, style="italic")
 
 # ---------- (D) method ablation (synthetic) ----------

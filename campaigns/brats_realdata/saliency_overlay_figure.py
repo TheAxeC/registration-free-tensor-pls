@@ -93,11 +93,11 @@ def fig_patients(data, patients, out):
         z = best_index(rec, 2)
         sal = saliency_plane(rec, 2, z)
         overlay(ax, anat_plane(rec["t1ce"], 2, z), sal,
-                title=f"{cid}\nET–NCR dist  true {rec['y']:.2f} / pred {rec['pred']:.2f}")
+                title=f"{cid}\nET-NCR dist  true {rec['y']:.2f} / pred {rec['pred']:.2f}")
     sm = plt.cm.ScalarMappable(cmap="inferno", norm=plt.Normalize(0, 1))
     cb = fig.colorbar(sm, ax=axes, fraction=0.025, pad=0.02)
-    cb.set_label("model saliency  |∂Ŷ/∂F| (per-patient norm.)", fontsize=9)
-    fig.suptitle("Where RAW-PLS looks — gradient saliency on real BraTS tumours (T1ce, axial)",
+    cb.set_label(r"model saliency  $|\partial \hat{Y}/\partial F|$ (per-patient norm.)", fontsize=9)
+    fig.suptitle("Where RAW-PLS looks: gradient saliency on real BraTS tumours (T1ce, axial)",
                  fontsize=12, y=1.02)
     for d in (FIGS, PRESENT):
         fig.savefig(os.path.join(d, out), dpi=160, bbox_inches="tight")
@@ -114,8 +114,8 @@ def fig_ortho(data, cid, out):
         overlay(ax, anat_plane(rec["t1ce"], axis, idx), sal, title=name)
     sm = plt.cm.ScalarMappable(cmap="inferno", norm=plt.Normalize(0, 1))
     cb = fig.colorbar(sm, ax=axes, fraction=0.025, pad=0.02)
-    cb.set_label("saliency |∂Ŷ/∂F|", fontsize=9)
-    fig.suptitle(f"RAW-PLS saliency localizes in 3D — {cid} (T1ce; true {rec['y']:.2f}/pred {rec['pred']:.2f})",
+    cb.set_label(r"saliency $|\partial \hat{Y}/\partial F|$", fontsize=9)
+    fig.suptitle(f"RAW-PLS saliency localizes in 3D: {cid} (T1ce; true {rec['y']:.2f}/pred {rec['pred']:.2f})",
                  fontsize=12, y=1.02)
     for d in (FIGS, PRESENT):
         fig.savefig(os.path.join(d, out), dpi=160, bbox_inches="tight")

@@ -81,7 +81,7 @@ def main():
 
     if missing:
         print(f"WARNING: {len(missing)} ids not re-extracted (e.g. {missing[:5]}). "
-              f"Alignment to stored folds REQUIRES the full set — investigate before trusting CIs.", flush=True)
+              f"Alignment to stored folds REQUIRES the full set: investigate before trusting CIs.", flush=True)
     print("affine voxel-size check (first cases, expect ~1mm isotropic & identical):", flush=True)
     for d in aff_check:
         print("   diag", np.round(d, 3), flush=True)

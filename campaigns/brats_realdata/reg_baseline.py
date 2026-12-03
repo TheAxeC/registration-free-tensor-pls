@@ -69,14 +69,14 @@ def main():
                 base_anat.append(baseline_eval(X[tr], Y[tr], X[va], Y[va], a.task))
         results[H] = base_anat
         m = float(np.mean(base_anat))
-        print(f"  H={H:>2}: anat-grid-PLS {metric} {m:.4f} ± {np.std(base_anat):.4f}  (dim={X.shape[1]})", flush=True)
+        print(f"  H={H:>2}: anat-grid-PLS {metric} {m:.4f} +/- {np.std(base_anat):.4f}  (dim={X.shape[1]})", flush=True)
 
     # baseline's BEST grid (give registration its strongest config)
     bestH = max(results, key=lambda h: np.mean(results[h]))
     best = results[bestH]
     n = min(len(ours), len(best))
     if len(ours) != len(best):
-        print(f"WARNING: stored ours={len(ours)} vs anat={len(best)} — fold misalignment "
+        print(f"WARNING: stored ours={len(ours)} vs anat={len(best)}: fold misalignment "
               f"(abs cache may be missing cases). Truncating to {n} for the test; FIX before trusting.", flush=True)
     o, b_new, b_old = np.array(ours[:n]), np.array(best[:n]), np.array(base_old[:n])
     try:
@@ -85,14 +85,14 @@ def main():
         W, p = float("nan"), float("nan")
 
     print("\n================ ARM-1 ANATOMICAL REGISTRATION BASELINE ================", flush=True)
-    print(f"  RAW-PLS (stored)        : {o.mean():.4f} ± {o.std():.4f}", flush=True)
-    print(f"  anat-grid-PLS (best H={bestH}) : {b_new.mean():.4f} ± {b_new.std():.4f}", flush=True)
-    print(f"  centered grid-PLS (old) : {b_old.mean():.4f} ± {b_old.std():.4f}", flush=True)
+    print(f"  RAW-PLS (stored)        : {o.mean():.4f} +/- {o.std():.4f}", flush=True)
+    print(f"  anat-grid-PLS (best H={bestH}) : {b_new.mean():.4f} +/- {b_new.std():.4f}", flush=True)
+    print(f"  centered grid-PLS (old) : {b_old.mean():.4f} +/- {b_old.std():.4f}", flush=True)
     print(f"  margin RAW-PLS - anat   : {(o - b_new).mean():+.4f}   (paired Wilcoxon p={p:.2e})", flush=True)
     print(f"  did anatomical coords help the baseline vs centered? {b_new.mean()-b_old.mean():+.4f}", flush=True)
     verdict = ("RAW-PLS STILL WINS vs the stronger anatomical baseline"
                if o.mean() > b_new.mean() and p < 0.05 else
-               "⚠ MARGIN NARROWED / NOT SIGNIFICANT — iterate the method (no-null rule), do NOT report weakened")
+               "MARGIN NARROWED / NOT SIGNIFICANT: iterate the method (no-null rule), do NOT report weakened")
     print("  VERDICT:", verdict, flush=True)
 
     if a.out:

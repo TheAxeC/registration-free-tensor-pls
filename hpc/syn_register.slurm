@@ -6,7 +6,7 @@
 #SBATCH --time=16:00:00
 #SBATCH --array=0-49
 #SBATCH --output=logs/%x_%A_%a.out
-# Arm 2 — ANTs SyN deformable registration baseline (array over shards).
+# Arm 2: ANTs SyN deformable registration baseline (array over shards).
 # Stages the antspyx env tarball to node-local /local, then registers this shard's cases to the
 # template and writes per-case .npz to $OUT_DIR (on NFS, small files). Env vars set at submit:
 #   RAW_ROOT  = dir with the case folders (on NFS, readable by compute nodes)

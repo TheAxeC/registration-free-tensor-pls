@@ -6,7 +6,7 @@
 #SBATCH --mem=32G
 #SBATCH --time=14:00:00
 #SBATCH --output=logs/grade_%j.out
-# AAAI-push test: BraTS2020 GRADE (HGG vs LGG, classification/AUC) — a high-signal clinical
+# AAAI-push test: BraTS2020 GRADE (HGG vs LGG, classification/AUC): a high-signal clinical
 # target. One job, 10 seeds sequential, best config + #1/#2 improvements. Per-fold AUC printed.
 cd "$SLURM_SUBMIT_DIR"; mkdir -p logs results/brats_realdata/grade
 source hpc/env_stage.sh; export PYTHONPATH="$SLURM_SUBMIT_DIR:$PYTHONPATH"

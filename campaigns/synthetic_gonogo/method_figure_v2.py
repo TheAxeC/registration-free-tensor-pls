@@ -40,7 +40,7 @@ def txt(x, y, s, size=10, c=INK, w="normal", st="normal", ha="center", va="cente
 
 # ---- title ----
 txt(W/2, 9.05, "Registration-Free Supervised Tensor-PLS", 20, INK, "bold")
-txt(W/2, 8.66, "fused Gromov–Wasserstein transport of unaligned spatial measures onto a "
+txt(W/2, 8.66, "fused Gromov-Wasserstein transport of unaligned spatial measures onto a "
     "learnable, response-supervised template", 11.5, MUTE, st="italic")
 
 C0 = np.array([[.30, .70], [.68, .62], [.50, .28]])
@@ -50,7 +50,7 @@ BY = 4.55                                   # pipeline band center
 box(0.30, 2.55, 3.05, 4.55, "#f6f8fb", "#9bb0c4")
 txt(1.82, 6.82, "(A)  Unaligned subjects", 12.5, INK, "bold")
 txt(1.82, 6.48, r"each subject $n=\{(p_i,\,f_i)\}_i$", 9.5, MUTE)
-txt(1.82, 6.16, "exchangeable spatial mode —\nno cross-subject correspondence", 8.4, "#a23")
+txt(1.82, 6.16, "exchangeable spatial mode,\nno cross-subject correspondence", 8.4, "#a23")
 for j in range(3):
     P, lab = cloud(j + 1, .55 + .12 * j, C0)
     a = ins(0.6, 4.78 - j * 1.02, 2.35, 0.86)          # compressed + raised to stay inside box (A)
@@ -124,7 +124,7 @@ txt(11.0, 7.98, "shapes template + transport to be predictive, not only the head
 
 # ===== registration-invariance callout (bottom left) =====
 box(0.30, 0.35, 7.05, 1.95, "#f4fbf6", "#86c79a")
-txt(0.55, 2.05, "Key property — registration invariance", 10.5, "#2c7a44", "bold", ha="left")
+txt(0.55, 2.05, "Key property: registration invariance", 10.5, "#2c7a44", "bold", ha="left")
 for j, w_ in enumerate([0.0, 0.5, 1.0]):
     P, lab = cloud(7, w_, C0)
     a = ins(0.55 + j * 1.05, 0.55, 0.92, 0.95)

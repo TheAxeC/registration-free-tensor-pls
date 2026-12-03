@@ -6,7 +6,7 @@
 #SBATCH --mem=32G
 #SBATCH --time=10:00:00
 #SBATCH --output=logs/%x_%j.out
-# Upgrade track D — Set Transformer baseline (Lee et al. 2019) on the cached point clouds.
+# Upgrade track D: Set Transformer baseline (Lee et al. 2019) on the cached point clouds.
 # 10 seeds x 5 folds on struct (reg) + grade (clf), same harness as DeepSets. Uses the torch env.
 cd "$SLURM_SUBMIT_DIR"; mkdir -p logs results/brats_realdata/settransformer
 source hpc/env_stage.sh

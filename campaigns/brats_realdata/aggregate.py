@@ -36,7 +36,7 @@ def main(folder):
     except Exception as e:
         print("  (wilcoxon skipped:", e, ")")
     verdict = (md > 0) and (md - ed > 0)
-    print(f"\n  PILOT: {'RAW-PLS beats baseline (CI excludes 0)' if verdict else 'inconclusive — iterate method, do NOT write up a null'}")
+    print(f"\n  PILOT: {'RAW-PLS beats baseline (CI excludes 0)' if verdict else 'inconclusive: iterate method, do NOT write up a null'}")
 
 
 if __name__ == "__main__":

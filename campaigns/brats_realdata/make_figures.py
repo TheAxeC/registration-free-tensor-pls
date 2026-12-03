@@ -98,7 +98,7 @@ def bars_n(ax, stats, labels, cols, ylim, ylab, title, fmt="{:+.3f}", chance=Non
 # ============================ FIGURE 1: results_main.png (2x2) ============================
 fig, ((axA, axB), (axC, axD)) = plt.subplots(2, 2, figsize=(13.5, 9.4))
 fig.patch.set_facecolor("white")
-fig.suptitle("Registration-Free Supervised Tensor-PLS — results", fontsize=18, fontweight="bold", color=INK, y=0.995)
+fig.suptitle("Registration-Free Supervised Tensor-PLS: results", fontsize=18, fontweight="bold", color=INK, y=0.995)
 
 # (A) synthetic robustness
 warps = [0.0, 0.5, 1.0]
@@ -122,14 +122,14 @@ HEAD_LABELS = ["RAW-PLS\n(ours)", "DeepSets\n(deep set)", "Set\nTransformer",
                "grid-PLS\n(centroid)", "grid-PLS\n(registered)"]
 HEAD_COLS = [OURS, DSET, SETT, GRID, ANAT]
 bars_n(axB, [s_ours, s_dset, s_sett, s_grid, s_anat], HEAD_LABELS, HEAD_COLS,
-       (-0.46, 0.22), r"test $R^2$", "(B)  Real: BraTS structural target (R²)")
-axB.text(2.0, -0.43, "geometric target — every alignment-based baseline fails;\nregistration does not help",
+       (-0.46, 0.22), r"test $R^2$", "(B)  Real: BraTS structural target ($R^2$)")
+axB.text(2.0, -0.43, "geometric target: every alignment-based baseline fails;\nregistration does not help",
          ha="center", fontsize=7.8, color=MUTE, style="italic")
 
 # (C) grade AUC - 5 bars
 bars_n(axC, [g_ours, g_dset, g_sett, g_grid, g_anat], HEAD_LABELS, HEAD_COLS,
        (0.5, 1.05), "AUC", "(C)  Real: BraTS2020 grade HGG/LGG (AUC)", fmt="{:.3f}", chance=0.5)
-axC.text(2.0, 1.016, "clinical target — RAW-PLS > DeepSets / Set Transformer > centroid / registered grid",
+axC.text(2.0, 1.016, "clinical target: RAW-PLS > DeepSets / Set Transformer > centroid / registered grid",
          ha="center", fontsize=7.6, color=MUTE, style="italic")
 
 # (D) ablation (synthetic)
@@ -157,7 +157,7 @@ print("wrote results_main.png")
 fig2, (bx0, bx1, bx2) = plt.subplots(1, 3, figsize=(14.2, 4.5),
                                      gridspec_kw={"width_ratios": [1, 1, 1.05]})
 fig2.patch.set_facecolor("white")
-fig2.suptitle("Registration does not help — centroid > affine > deformable-SyN, all far below RAW-PLS",
+fig2.suptitle("Registration does not help: centroid > affine > deformable-SyN, all far below RAW-PLS",
               fontsize=14.5, fontweight="bold", color=INK, y=1.02)
 
 
@@ -189,7 +189,7 @@ def reg_panel(ax, ours, grid, anat, syn, ylim, ylab, title, fmt, p_syn, chance=N
 
 
 reg_panel(bx0, s_ours, s_grid, s_anat, s_syn, (-0.46, 0.22), r"test $R^2$",
-          "Structural target (R²)", "{:+.3f}", p_s_syn)
+          "Structural target ($R^2$)", "{:+.3f}", p_s_syn)
 reg_panel(bx1, g_ours, g_grid, g_anat, g_syn, (0.5, 1.0), "AUC",
           "Grade HGG/LGG (AUC)", "{:.3f}", p_g_syn, chance=0.5)
 
@@ -202,11 +202,11 @@ Hs_syn = sorted(int(h) for h in rss["anat_by_H"])
 l1, = bx2.plot(Hs, sv, "o-", color=ANAT, lw=2, label="affine (SRI24)")
 l2, = bx2.plot(Hs_syn, sv_syn, "s--", color=SYN, lw=2, label="deformable (SyN)")
 bx2.axhline(s_ours[0], color=OURS, lw=1.8, ls=":")
-bx2.text(Hs[0], s_ours[0] + 0.02, "RAW-PLS R²", color=OURS, fontsize=8)
-bx2.set_xlabel("grid resolution H (atlas voxels)"); bx2.set_ylabel("struct R²")
+bx2.text(Hs[0], s_ours[0] + 0.02, "RAW-PLS $R^2$", color=OURS, fontsize=8)
+bx2.set_xlabel("grid resolution H (atlas voxels)"); bx2.set_ylabel("struct $R^2$")
 bx2.set_xticks(sorted(set(Hs) | set(Hs_syn)))
 bx2.set_ylim(-1.0, 0.3)  # clip the high-H struct blow-up for readability
-bx2.set_title("Struct R² swept over H\n(SyN below affine; neither reaches RAW-PLS)",
+bx2.set_title("Struct $R^2$ swept over H\n(SyN below affine; neither reaches RAW-PLS)",
               fontsize=10.5, fontweight="bold")
 bx2.legend(handles=[l1, l2], fontsize=7.8, loc="lower right", title="registered grid")
 bx2.grid(alpha=.2)
@@ -229,7 +229,7 @@ theo = json.load(open(os.path.join(SYN_RES, "theory_validation.json")))
 fig3, (cxA, cxB) = plt.subplots(1, 2, figsize=(13.2, 4.8),
                                 gridspec_kw={"width_ratios": [1.85, 1]})
 fig3.patch.set_facecolor("white")
-fig3.suptitle("Synthetic upgrade-campaign validation — necessity holds in every regime; exact invariance",
+fig3.suptitle("Synthetic upgrade-campaign validation: necessity holds in every regime; exact invariance",
               fontsize=14, fontweight="bold", color=INK, y=1.03)
 
 # (A) ablation robustness: structure-necessity + supervision-necessity margins per regime
@@ -247,7 +247,7 @@ cxA.bar(xr + w / 2, u_marg, w, yerr=u_sd, color=SUPC, capsize=3, edgecolor="#333
 cxA.axhline(0, color="#444", lw=1.1, zorder=2)
 cxA.set_xticks(xr); cxA.set_xticklabels(regimes, fontsize=8.2, rotation=20, ha="right")
 cxA.set_ylabel(r"necessity margin ($\Delta R^2$)")
-cxA.set_title("(A)  Ablation robustness — both margins > 0 in every regime",
+cxA.set_title("(A)  Ablation robustness: both margins > 0 in every regime",
               fontsize=11.5, fontweight="bold")
 cxA.legend(fontsize=8.4, loc="upper right", framealpha=.95)
 cxA.grid(alpha=.2, axis="y")
